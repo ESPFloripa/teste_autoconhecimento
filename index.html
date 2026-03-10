@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Análise de Perfil Comportamental - ESP Floripa</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            /* Plano de fundo com opacidade reduzida em 30% (de 0.8 para 0.56) */
+            background-image: linear-gradient(rgba(240, 244, 248, 0.56), rgba(240, 244, 248, 0.56)), url('https://i.imgur.com/f1teSn9.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+        }
+
+        .word-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border-width: 2px;
+        }
+
+        .word-card.selected {
+            background-color: #4f46e5;
+            color: white;
+            border-color: #4338ca;
+            transform: scale(1.05);
+            box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.4);
+        }
+
+        .step-transition {
+            transition: all 0.4s ease-in-out;
+        }
+
+        #progress-bar {
+            transition: width 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+        }
+
+        /* Efeito de vidro para o card principal */
+        .glass-card {
+            background-color: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="gradient-bg text-white p-6 shadow-lg relative overflow-hidden">
+        <div class="max-w-4xl mx-auto flex justify-between items-center relative z-10">
+            <div class="w-1/4"></div> <!-- Spacer -->
+            <h1 class="text-3xl font-extrabold tracking-tight text-center">Autoconhecimento</h1>
+            <div class="w-1/4 text-right">
+                <span class="bg-white/20 backdrop-blur-md px-3 py-1 rounded-full text-xs font-bold uppercase tracking-widest">
+                    ESP-Floripa
+                </span>
+            </div>
+        </div>
+        <div class="absolute -bottom-4 -left-4 w-24 h-24 bg-white/10 rounded-full blur-2xl"></div>
+    </header>
+
+    <main class="flex-grow flex items-center justify-center p-4">
+        <div id="app" class="max-w-2xl w-full glass-card rounded-3xl shadow-2xl overflow-hidden">
+            
+            <!-- Progress Tracker -->
+            <div class="w-full bg-gray-200/30 h-2">
+                <div id="progress-bar" class="bg-indigo-500 h-full" style="width: 33.33%"></div>
+            </div>
+
+            <div class="p-8 md:p-10">
+                
+                <!-- Step 1: Identification & Selection -->
+                <div id="step-1" class="step-transition space-y-8">
+                    <div class="space-y-2">
+                        <label class="block text-sm font-bold text-gray-600 uppercase tracking-wider">Identificação</label>
+                        <input type="text" id="user-name" 
+                            class="w-full px-5 py-3 bg-white/80 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-indigo-100 focus:border-indigo-500 outline-none transition-all text-lg" 
+                            placeholder="Digite seu nome completo">
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-end">
+                            <div class="space-y-1">
+                                <h2 class="text-xl font-bold text-gray-800">Primeira Impressão</h2>
+                                <p class="text-sm text-gray-500">Escolha exatamente 4 palavras que você mais se identifica:</p>
+                            </div>
+                            <span id="word-counter" class="text-xs font-bold bg-indigo-50 text-indigo-600 px-3 py-1 rounded-full border border-indigo-100">
+                                0 / 4
+                            </span>
+                        </div>
+                        
+                        <div id="words-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                            <!-- Injected via JS -->
+                        </div>
+                    </div>
+
+                    <button onclick="goToStep2()" id="btn-to-step-2" disabled 
+                        class="w-full py-4 bg-gray-200 text-gray-400 font-bold rounded-2xl cursor-not-allowed transition-all text-lg shadow-sm">
+                        Confirmar Seleção
+                    </button>
+                </div>
+
+                <!-- Step 2: External Result -->
+                <div id="step-2" class="hidden step-transition space-y-8 text-center">
+                    <div class="bg-indigo-50/80 p-6 rounded-2xl border-2 border-dashed border-indigo-200">
+                        <div class="text-indigo-600 mb-2">
+                            <svg class="w-10 h-10 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.674a1 1 0 00.922-.606l7-15A1 1 0 0021 0H3a1 1 0 00-.922 1.394l7 15a1 1 0 00.922.606zM2 22h20"></path>
+                            </svg>
+                        </div>
+                        <h3 class="font-bold text-indigo-900 text-lg">Momento da Ferramenta</h3>
+                        <p class="text-indigo-700 text-sm mt-2 leading-relaxed">
+                            Agora, preencha a ferramenta de perfil fornecida pelo instrutor. Quando tiver seu resultado oficial, selecione-o abaixo:
+                        </p>
+                    </div>
+
+                    <div class="space-y-4">
+                        <label class="block text-xl font-extrabold text-gray-800">Qual foi o seu perfil?</label>
+                        <div class="grid grid-cols-2 gap-3">
+                            <button onclick="selectFinalProfile('Dominante')" class="profile-opt p-4 border-2 border-gray-100 rounded-xl bg-white/90 hover:border-red-400 hover:bg-red-50 font-bold transition-all" data-profile="Dominante">Dominante</button>
+                            <button onclick="selectFinalProfile('Influente')" class="profile-opt p-4 border-2 border-gray-100 rounded-xl bg-white/90 hover:border-yellow-400 hover:bg-yellow-50 font-bold transition-all" data-profile="Influente">Influente</button>
+                            <button onclick="selectFinalProfile('Estável')" class="profile-opt p-4 border-2 border-gray-100 rounded-xl bg-white/90 hover:border-green-400 hover:bg-green-50 font-bold transition-all" data-profile="Estável">Estável</button>
+                            <button onclick="selectFinalProfile('Preciso')" class="profile-opt p-4 border-2 border-gray-100 rounded-xl bg-white/90 hover:border-blue-400 hover:bg-blue-50 font-bold transition-all" data-profile="Preciso">Preciso</button>
+                        </div>
+                        <input type="hidden" id="final-profile-val" value="">
+                    </div>
+
+                    <div class="flex gap-4 pt-4">
+                        <button onclick="backToStep1()" class="flex-1 py-4 text-gray-500 font-bold hover:text-gray-700 transition-colors">← Voltar</button>
+                        <button onclick="showResults()" id="btn-show-results" disabled 
+                            class="flex-[2] py-4 bg-gray-200 text-gray-400 font-bold rounded-2xl transition-all shadow-lg text-lg">
+                            Ver Resultado Final
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 3: Analysis -->
+                <div id="step-3" class="hidden step-transition space-y-8">
+                    <div class="text-center space-y-2">
+                        <h2 class="text-2xl font-extrabold text-gray-800">Resultado de <span id="display-name" class="text-indigo-600"></span></h2>
+                        <div id="badge-container"></div>
+                    </div>
+
+                    <div class="bg-gray-50/90 p-6 rounded-3xl space-y-4 border border-gray-100">
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm font-bold text-gray-500 uppercase tracking-widest">Nível de Sinergia</span>
+                            <span id="match-percentage" class="text-2xl font-black text-indigo-600">0%</span>
+                        </div>
+                        <div class="w-full bg-white h-4 rounded-full overflow-hidden shadow-inner border border-gray-100">
+                            <div id="match-bar" class="h-full gradient-bg transition-all duration-1000" style="width: 0%"></div>
+                        </div>
+                        <p id="match-summary" class="text-gray-800 font-bold text-center text-md leading-relaxed"></p>
+                    </div>
+
+                    <div class="space-y-4">
+                        <h3 class="font-bold text-gray-800 flex items-center gap-2">
+                            <span class="w-2 h-6 bg-indigo-500 rounded-full"></span>
+                            Suas palavras vs. Perfil Real
+                        </h3>
+                        <div id="detailed-results" class="space-y-2">
+                            <!-- Details -->
+                        </div>
+                    </div>
+
+                    <button onclick="resetApp()" class="w-full py-4 bg-white border-2 border-indigo-100 text-indigo-600 font-bold rounded-2xl hover:bg-indigo-50 transition-all shadow-sm">
+                        Fazer Nova Análise
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white/80 backdrop-blur-md border-t border-gray-200 p-6 text-center text-gray-500 text-sm">
+        <p class="font-medium text-gray-700">Escola de Saúde Pública de Florianópolis - Secretaria Municipal de Saúde de Florianópolis</p>
+        <p class="mt-1">© 2024 ESP-Floripa. Todos os direitos reservados.</p>
+    </footer>
+
+    <script>
+        const profileData = {
+            'Dominante': ['Competitivo', 'Perseverante', 'Aventureiro', 'Decidido'],
+            'Influente': ['Inclusivo', 'Criativo', 'Extrovertido', 'Comunicativo'],
+            'Estável': ['Paciente', 'Compreensivo', 'Mediador', 'Disciplinado'],
+            'Preciso': ['Meticuloso', 'Minucioso', 'Estruturado', 'Idealista']
+        };
+
+        const allWords = [
+            { text: 'Competitivo', category: 'Dominante' },
+            { text: 'Perseverante', category: 'Dominante' },
+            { text: 'Aventureiro', category: 'Dominante' },
+            { text: 'Decidido', category: 'Dominante' },
+            { text: 'Inclusivo', category: 'Influente' },
+            { text: 'Criativo', category: 'Influente' },
+            { text: 'Extrovertido', category: 'Influente' },
+            { text: 'Comunicativo', category: 'Influente' },
+            { text: 'Paciente', category: 'Estável' },
+            { text: 'Compreensivo', category: 'Estável' },
+            { text: 'Mediador', category: 'Estável' },
+            { text: 'Disciplinado', category: 'Estável' },
+            { text: 'Meticuloso', category: 'Preciso' },
+            { text: 'Minucioso', category: 'Preciso' },
+            { text: 'Estruturado', category: 'Preciso' },
+            { text: 'Idealista', category: 'Preciso' }
+        ];
+
+        let selectedWords = [];
+
+        function initWords() {
+            const grid = document.getElementById('words-grid');
+            grid.innerHTML = '';
+            const shuffled = [...allWords].sort(() => Math.random() - 0.5);
+            
+            shuffled.forEach(word => {
+                const div = document.createElement('div');
+                div.className = 'word-card border-2 border-gray-100 bg-white/90 rounded-xl p-3 text-center cursor-pointer text-xs font-bold hover:shadow-md';
+                div.innerText = word.text;
+                div.onclick = () => toggleWord(word, div);
+                grid.appendChild(div);
+            });
+        }
+
+        function toggleWord(word, element) {
+            const index = selectedWords.findIndex(w => w.text === word.text);
+            if (index > -1) {
+                selectedWords.splice(index, 1);
+                element.classList.remove('selected');
+            } else if (selectedWords.length < 4) {
+                selectedWords.push(word);
+                element.classList.add('selected');
+            }
+            updateStep1State();
+        }
+
+        function updateStep1State() {
+            const count = selectedWords.length;
+            const name = document.getElementById('user-name').value.trim();
+            const counter = document.getElementById('word-counter');
+            const btn = document.getElementById('btn-to-step-2');
+
+            counter.innerText = `${count} / 4`;
+            
+            if (count === 4 && name.length > 2) {
+                btn.disabled = false;
+                btn.className = "w-full py-4 gradient-bg text-white font-bold rounded-2xl transition-all text-lg shadow-lg hover:brightness-110 active:scale-95";
+            } else {
+                btn.disabled = true;
+                btn.className = "w-full py-4 bg-gray-200 text-gray-400 font-bold rounded-2xl cursor-not-allowed transition-all text-lg shadow-sm";
+            }
+        }
+
+        function selectFinalProfile(profile) {
+            document.querySelectorAll('.profile-opt').forEach(opt => {
+                opt.classList.remove('bg-indigo-600', 'text-white', 'border-indigo-600');
+                opt.classList.add('bg-white/90', 'text-gray-700', 'border-gray-100');
+            });
+
+            const selected = document.querySelector(`[data-profile="${profile}"]`);
+            selected.classList.remove('bg-white/90', 'text-gray-700', 'border-gray-100');
+            selected.classList.add('bg-indigo-600', 'text-white', 'border-indigo-600');
+            
+            document.getElementById('final-profile-val').value = profile;
+            
+            const btn = document.getElementById('btn-show-results');
+            btn.disabled = false;
+            btn.className = "flex-[2] py-4 gradient-bg text-white font-bold rounded-2xl transition-all shadow-lg text-lg hover:brightness-110 active:scale-95";
+        }
+
+        function goToStep2() {
+            document.getElementById('step-1').classList.add('hidden');
+            document.getElementById('step-2').classList.remove('hidden');
+            document.getElementById('progress-bar').style.width = '66.66%';
+            window.scrollTo(0, 0);
+        }
+
+        function backToStep1() {
+            document.getElementById('step-2').classList.add('hidden');
+            document.getElementById('step-1').classList.remove('hidden');
+            document.getElementById('progress-bar').style.width = '33.33%';
+        }
+
+        function showResults() {
+            const finalProfile = document.getElementById('final-profile-val').value;
+            const name = document.getElementById('user-name').value;
+            
+            document.getElementById('display-name').innerText = name;
+            
+            const matches = selectedWords.filter(w => w.category === finalProfile);
+            const score = matches.length;
+            const percentage = (score / 4) * 100;
+
+            document.getElementById('match-percentage').innerText = `${percentage}%`;
+            setTimeout(() => {
+                document.getElementById('match-bar').style.width = `${percentage}%`;
+            }, 100);
+            
+            const summary = document.getElementById('match-summary');
+            
+            if (score === 0) {
+                summary.innerText = "Parece que você precisa se conhecer melhor! Invista em desenvolver seu autoconhecimento. 😉";
+            } else if (score === 1) {
+                summary.innerText = "Acertou pelo menos uma! Dá para melhorar, invista mais no seu autoconhecimento. 😉";
+            } else if (score === 2) {
+                summary.innerText = "Foi bem, mas dá pra evoluir! Invista mais no seu autoconhecimento. 🙂";
+            } else if (score === 3) {
+                summary.innerText = "Você parece se conhecer bem. Parabéns, quase gabaritou! 😊";
+            } else if (score === 4) {
+                summary.innerText = "Unicórnio do autoconhecimento! Parabéns, você parece ser um dos 10% que realmente tem um nível elevado de autoconhecimento! 🦄";
+            }
+
+            const badgeContainer = document.getElementById('badge-container');
+            badgeContainer.innerHTML = `<span class="inline-block px-4 py-1 rounded-full text-sm font-bold shadow-sm ${getCategoryStyles(finalProfile)} uppercase tracking-widest">${finalProfile}</span>`;
+
+            const detailedContainer = document.getElementById('detailed-results');
+            detailedContainer.innerHTML = '';
+
+            selectedWords.forEach(word => {
+                const isMatch = word.category === finalProfile;
+                const div = document.createElement('div');
+                div.className = `flex justify-between items-center p-4 rounded-2xl border-2 ${isMatch ? 'bg-green-50 border-green-200' : 'bg-white/80 border-gray-100'}`;
+                
+                div.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-full flex items-center justify-center ${isMatch ? 'bg-green-500 text-white' : 'bg-gray-300 text-white'} font-bold">
+                            ${isMatch ? '✓' : '•'}
+                        </div>
+                        <span class="font-bold text-gray-700">${word.text}</span>
+                    </div>
+                    <span class="text-[10px] font-black px-2 py-1 rounded-md uppercase ${getCategoryStyles(word.category)}">
+                        ${word.category}
+                    </span>
+                `;
+                detailedContainer.appendChild(div);
+            });
+
+            document.getElementById('step-2').classList.add('hidden');
+            document.getElementById('step-3').classList.remove('hidden');
+            document.getElementById('progress-bar').style.width = '100%';
+            window.scrollTo(0, 0);
+        }
+
+        function getCategoryStyles(cat) {
+            switch(cat) {
+                case 'Dominante': return 'bg-red-100 text-red-600 border border-red-200';
+                case 'Influente': return 'bg-amber-100 text-amber-600 border border-amber-200';
+                case 'Estável': return 'bg-emerald-100 text-emerald-600 border border-emerald-200';
+                case 'Preciso': return 'bg-blue-100 text-blue-600 border border-blue-200';
+                default: return 'bg-gray-100 text-gray-600';
+            }
+        }
+
+        function resetApp() {
+            selectedWords = [];
+            document.getElementById('user-name').value = '';
+            document.getElementById('final-profile-val').value = '';
+            document.querySelectorAll('.profile-opt').forEach(opt => {
+                opt.classList.remove('bg-indigo-600', 'text-white', 'border-indigo-600');
+                opt.classList.add('bg-white/90', 'text-gray-700', 'border-gray-100');
+            });
+            document.getElementById('step-3').classList.add('hidden');
+            document.getElementById('step-1').classList.remove('hidden');
+            document.getElementById('progress-bar').style.width = '33.33%';
+            initWords();
+            updateStep1State();
+            window.scrollTo(0, 0);
+        }
+
+        document.getElementById('user-name').addEventListener('input', updateStep1State);
+        window.onload = initWords;
+    </script>
+</body>
+</html>
